@@ -1,0 +1,31 @@
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Angular build files
+dist/
+.angular/
+
+# Java build files
+target/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Logs
+*.log
+
+# IDE files
+.idea/
+.classpath
+.project
+.settings/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
