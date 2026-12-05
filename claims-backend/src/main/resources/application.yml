@@ -3,20 +3,40 @@ server:
 
 spring:
   datasource:
-    url: ${DB_URL:jdbc:oracle:thin:@localhost:1521:XE}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    url: jdbc:oracle:thin:@localhost:1521:XE
+    username: system
+    password: client
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: none            # schema is owned by oracle/schema.sql
     open-in-view: false
   jackson:
     serialization:
       write-dates-as-timestamps: false
 
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: com.chubb.claims.events.ClaimEvent
+        spring.json.trusted.packages: com.chubb.claims.events
+        spring.json.use.type.headers: false
+
 app:
   jwt:
-    secret: ${JWT_SECRET}
+    secret: ${JWT_SECRET:change-me-change-me-change-me-1234}   # at least 32 characters
     ttl-minutes: 120
   cors-allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
-  seed-demo-data: ${SEED_DEMO_DATA:true}
+  seed-demo-data: ${SEED_DEMO_DATA:true}                        # inserts demo users/policies/claims when userdetails is empty
+
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}      # false = events handled in-process (no broker needed); true = Kafka topic below
+    topic: claims.events

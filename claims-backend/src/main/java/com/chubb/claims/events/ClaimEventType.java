@@ -1,0 +1,6 @@
+package com.chubb.claims.events;
+
+public enum ClaimEventType {
+    CLAIM_SUBMITTED, CLAIM_PICKED_UP, CLAIM_REASSIGNED, INFO_REQUESTED, INFO_PROVIDED,
+    CLAIM_APPROVED, CLAIM_REJECTED, CLAIM_SETTLED
+}

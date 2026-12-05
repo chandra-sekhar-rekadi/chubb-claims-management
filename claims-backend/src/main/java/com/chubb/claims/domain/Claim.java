@@ -41,6 +41,14 @@ public class Claim {
     @Column(name = "created_on", nullable = false)
     private LocalDateTime createdOn;
 
+    /** V2 lifecycle status. Changed only by the workflow service (plain SQL), never through this entity. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20, updatable = false)
+    private ClaimStatus status = ClaimStatus.SUBMITTED;
+
+    @Column(name = "updated_on", nullable = false, updatable = false)
+    private LocalDateTime updatedOn;
+
     protected Claim() { }
 
     public Claim(String claimId, String policyNumber, LocalDate lossDate, String lossTime, NatureOfLoss natureOfLoss,
@@ -56,6 +64,7 @@ public class Claim {
         this.contactNumber = contactNumber;
         this.approxLossAmount = approxLossAmount;
         this.createdOn = createdOn;
+        this.updatedOn = createdOn;
     }
 
     public String getClaimId() { return claimId; }
@@ -68,4 +77,6 @@ public class Claim {
     public String getContactNumber() { return contactNumber; }
     public BigDecimal getApproxLossAmount() { return approxLossAmount; }
     public LocalDateTime getCreatedOn() { return createdOn; }
+    public ClaimStatus getStatus() { return status; }
+    public LocalDateTime getUpdatedOn() { return updatedOn; }
 }

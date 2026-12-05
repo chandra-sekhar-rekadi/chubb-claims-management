@@ -27,6 +27,6 @@ public class AuthService {
         UserAccount user = users.findByUsername(req.username().trim().toLowerCase())
                 .filter(u -> encoder.matches(req.password(), u.getPasswordHash()))
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Invalid username or password."));
-        return new LoginResponse(jwt.issue(user.getUsername()), user.getUsername(), user.getFullName());
+        return new LoginResponse(jwt.issue(user.getUsername(), user.getRole()), user.getUsername(), user.getFullName(), user.getRole());
     }
 }

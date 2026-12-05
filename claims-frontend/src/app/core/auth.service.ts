@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { Session } from '../models/models';
+import { Role, Session } from '../models/models';
 import { API_URL } from './api.config';
 
 const KEY = 'claims.session';
@@ -14,6 +14,10 @@ export class AuthService {
 
   get isLoggedIn(): boolean { return this.current() !== null; }
   get token(): string | null { return this.current()?.token ?? null; }
+  /** Sessions saved before roles existed are treated as claimant sessions. */
+  get role(): Role { return this.current()?.role ?? 'CLAIMANT'; }
+  get isStaff(): boolean { return this.role !== 'CLAIMANT'; }
+  get isManager(): boolean { return this.role === 'MANAGER'; }
 
   login(username: string, password: string): Observable<Session> {
     return this.http.post<Session>(`${API_URL}/auth/login`, { username, password }).pipe(

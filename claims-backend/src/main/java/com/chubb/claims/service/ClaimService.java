@@ -26,11 +26,13 @@ public class ClaimService {
     private final ClaimRepository claims;
     private final PolicyRepository policies;
     private final UserRepository users;
+    private final ClaimWorkflowService workflow;
 
-    public ClaimService(ClaimRepository claims, PolicyRepository policies, UserRepository users) {
+    public ClaimService(ClaimRepository claims, PolicyRepository policies, UserRepository users, ClaimWorkflowService workflow) {
         this.claims = claims;
         this.policies = policies;
         this.users = users;
+        this.workflow = workflow;
     }
 
     @Transactional(readOnly = true)
@@ -59,7 +61,10 @@ public class ClaimService {
         Claim claim = new Claim(newClaimId(), policy.getPolicyNumber(), req.lossDate(), req.lossTime(),
                 req.natureOfLoss(), req.lossLocation().trim(), req.remarks().trim(), req.contactNumber(),
                 req.approxLossAmount(), LocalDateTime.now());
-        return ClaimResponse.from(claims.save(claim));
+        // flush: the history/notification rows (plain SQL) have a foreign key to this claim
+        Claim saved = claims.saveAndFlush(claim);
+        workflow.onSubmitted(saved.getClaimId(), user);
+        return ClaimResponse.from(saved);
     }
 
     private UserAccount user(String username) {

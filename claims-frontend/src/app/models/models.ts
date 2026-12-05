@@ -3,7 +3,15 @@ export type PolicyStatus = 'ACTIVE' | 'EXPIRED';
 export type NatureOfLoss = 'FIRE' | 'ACCIDENT' | 'LEAKAGE' | 'SHORTAGE';
 export const NATURES: NatureOfLoss[] = ['FIRE', 'ACCIDENT', 'LEAKAGE', 'SHORTAGE'];
 
-export interface Session { token: string; username: string; fullName: string; }
+export type Role = 'CLAIMANT' | 'OFFICER' | 'MANAGER';
+export type ClaimStatus = 'SUBMITTED' | 'UNDER_REVIEW' | 'INFO_REQUESTED' | 'ASSESSED' | 'APPROVED' | 'REJECTED' | 'SETTLED';
+export const STATUSES: ClaimStatus[] = ['SUBMITTED', 'UNDER_REVIEW', 'INFO_REQUESTED', 'ASSESSED', 'APPROVED', 'REJECTED', 'SETTLED'];
+export const STATUS_LABEL: Record<ClaimStatus, string> = {
+  SUBMITTED: 'Submitted', UNDER_REVIEW: 'Under review', INFO_REQUESTED: 'Info requested', ASSESSED: 'Assessed',
+  APPROVED: 'Approved', REJECTED: 'Rejected', SETTLED: 'Settled'
+};
+
+export interface Session { token: string; username: string; fullName: string; role: Role; }
 
 export interface PolicyDetails {
   policyNumber: string;
@@ -26,6 +34,8 @@ export interface ClaimDetails {
   contactNumber: string;
   approxLossAmount: number;
   createdOn: string;         // ISO timestamp
+  status: ClaimStatus;       // V2 lifecycle status
+  updatedOn: string;         // ISO timestamp of the last status change
 }
 
-export type NewClaim = Omit<ClaimDetails, 'claimId' | 'createdOn'>;
+export type NewClaim = Omit<ClaimDetails, 'claimId' | 'createdOn' | 'status' | 'updatedOn'>;

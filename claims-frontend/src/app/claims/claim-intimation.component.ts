@@ -18,7 +18,8 @@ import { ClaimDetails, NATURES, NatureOfLoss } from '../models/models';
       <p>Your claim ID is <strong class="big">{{ d.claimId }}</strong></p>
       <p class="muted">Policy {{ d.policyNumber }} · {{ d.natureOfLoss | titlecase }} · {{ d.approxLossAmount | currency:'INR':'symbol':'1.0-0' }}</p>
       <div class="actions">
-        <a class="btn" routerLink="/claims">View claim details</a>
+        <a class="btn" [routerLink]="['/claims', d.claimId]">Track this claim</a>
+        <a class="btn ghost" routerLink="/claims">All claims</a>
         <button class="btn ghost" (click)="reset()">Register another</button>
       </div>
     </div>
