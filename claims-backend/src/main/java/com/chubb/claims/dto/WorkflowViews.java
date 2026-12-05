@@ -8,11 +8,11 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/** Response shapes of the V2 claim workflow. */
+
 public final class WorkflowViews {
     private WorkflowViews() { }
 
-    /** One row of the staff claim queue / all-claims grid. exposure = what the company stands to pay on this open claim. */
+    //One row of the staff claim queue / all-claims grid. exposure = what the company stands to pay on this open claim.
     public record StaffClaimRow(String claimId, String policyNumber, String policyHolderName, String lobName,
                                 NatureOfLoss natureOfLoss, LocalDate lossDate, BigDecimal approxLossAmount,
                                 ClaimStatus status, Long assignedOfficerId, String assignedOfficerName,

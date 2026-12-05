@@ -9,8 +9,12 @@ public final class RoleGuard {
     private RoleGuard() { }
 
     public static void require(Role actual, Role... allowed) {
-        for (Role r : allowed) {
-            if (r == actual) { return; }
+        for (Role r : allowed) 
+        {
+            if (r == actual) 
+            { 
+            	return; 
+            }
         }
         throw new ApiException(HttpStatus.FORBIDDEN, "Your role is not allowed to do this.");
     }

@@ -21,17 +21,27 @@ public class AuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest req, HttpServletResponse res, Object handler) {
-        if ("OPTIONS".equalsIgnoreCase(req.getMethod())) { return true; }   // CORS preflight
+        if ("OPTIONS".equalsIgnoreCase(req.getMethod())) 
+        { 
+        	return true; 
+        }   // CORS preflight
+        
         String header = req.getHeader("Authorization");
-        if (header == null || !header.startsWith("Bearer ")) {
+        
+        if (header == null || !header.startsWith("Bearer ")) 
+        {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Authentication required");
         }
-        try {
+        
+        try 
+        {
             JwtService.TokenInfo info = jwt.verify(header.substring(7));
             req.setAttribute("username", info.username());
             req.setAttribute("role", info.role());
             return true;
-        } catch (JwtException | IllegalArgumentException e) {
+        } 
+        catch (JwtException | IllegalArgumentException e) 
+        {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid or expired token");
         }
     }

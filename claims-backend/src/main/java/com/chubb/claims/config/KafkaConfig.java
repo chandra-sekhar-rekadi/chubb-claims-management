@@ -13,7 +13,6 @@ import org.springframework.kafka.config.TopicBuilder;
 @ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true")
 public class KafkaConfig {
 
-    /** 3 partitions so consumers can scale out; ordering per claim is kept by using claimId as the message key. */
     @Bean
     public NewTopic claimEventsTopic(@Value("${app.kafka.topic}") String topic) {
         return TopicBuilder.name(topic).partitions(3).replicas(1).build();

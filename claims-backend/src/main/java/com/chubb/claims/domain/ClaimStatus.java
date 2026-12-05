@@ -7,6 +7,8 @@ package com.chubb.claims.domain;
 public enum ClaimStatus {
     SUBMITTED, UNDER_REVIEW, INFO_REQUESTED, ASSESSED, APPROVED, REJECTED, SETTLED;
 
-    /** Open claims count towards workload and outstanding liability exposure. */
-    public boolean isOpen() { return this != REJECTED && this != SETTLED; }
+    public boolean isOpen() 
+    { 
+    	return this != REJECTED && this != SETTLED; 
+    }
 }

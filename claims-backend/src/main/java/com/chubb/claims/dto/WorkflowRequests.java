@@ -5,7 +5,8 @@ import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 /** Request bodies of the V2 claim workflow. */
-public final class WorkflowRequests {
+public final class WorkflowRequests
+{
     private WorkflowRequests() { }
 
     public record InfoRequestCreate(

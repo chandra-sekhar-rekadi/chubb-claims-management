@@ -17,12 +17,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
-/**
- * V2 demo data, runs once the app is up (after DemoDataSeeder). Safe on an existing database:
- *  1. creates the staff logins if missing: officer1 / Officer@123, officer2 / Officer@456, manager1 / Manager@123
- *  2. if no claim has ever been assigned, walks some of the demo claims through the workflow so the dashboard
- *     and the claimant's "info requested" screen have something to show.
- */
 @Component
 @ConditionalOnProperty(name = "app.seed-demo-data", havingValue = "true")
 public class WorkflowDemoSeeder {

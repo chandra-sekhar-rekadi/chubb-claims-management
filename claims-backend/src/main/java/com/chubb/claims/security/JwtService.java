@@ -20,12 +20,14 @@ public class JwtService {
     private final SecretKey key;
     private final long ttlMinutes;
 
-    public JwtService(@Value("${app.jwt.secret}") String secret, @Value("${app.jwt.ttl-minutes}") long ttlMinutes) {
+    public JwtService(@Value("${app.jwt.secret}") String secret, @Value("${app.jwt.ttl-minutes}") long ttlMinutes) 
+    {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.ttlMinutes = ttlMinutes;
     }
 
-    public String issue(String username, Role role) {
+    public String issue(String username, Role role) 
+    {
         Instant now = Instant.now();
         return Jwts.builder()
                 .subject(username)
@@ -37,7 +39,8 @@ public class JwtService {
     }
 
     /** Throws JwtException / IllegalArgumentException when invalid or expired. Tokens without a role are CLAIMANT tokens. */
-    public TokenInfo verify(String token) {
+    public TokenInfo verify(String token) 
+    {
         Claims c = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
         String role = c.get("role", String.class);
         return new TokenInfo(c.getSubject(), role == null ? Role.CLAIMANT : Role.valueOf(role));

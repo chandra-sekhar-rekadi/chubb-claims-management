@@ -47,12 +47,36 @@ public class Policy {
         this.productName = productName;
     }
 
-    public String getPolicyNumber() { return policyNumber; }
-    public Long getUserId() { return userId; }
-    public PolicyStatus getPolicyStatus() { return policyStatus; }
-    public LocalDate getIssueDate() { return issueDate; }
-    public LocalDate getExpiryDate() { return expiryDate; }
-    public String getPolicyHolderName() { return policyHolderName; }
-    public String getLobName() { return lobName; }
-    public String getProductName() { return productName; }
+    public String getPolicyNumber()
+    { 
+    	return policyNumber; 
+    }
+    public Long getUserId() 
+    { 
+    	return userId; 
+    }
+    public PolicyStatus getPolicyStatus() 
+    {
+    	return policyStatus; 
+    }
+    public LocalDate getIssueDate() 
+    { 
+    	return issueDate; 
+    }
+    public LocalDate getExpiryDate()
+    { 
+    	return expiryDate; 
+    }
+    public String getPolicyHolderName() 
+    { 
+    	return policyHolderName; 
+    }
+    public String getLobName()
+    { 
+    	return lobName; 
+    }
+    public String getProductName() 
+    { 
+    	return productName; 
+    }
 }

@@ -49,10 +49,28 @@ public class UserAccount {
     @PrePersist
     void onCreate() { if (createdOn == null) { createdOn = LocalDateTime.now(); } }
 
-    public Long getUserId() { return userId; }
-    public String getUsername() { return username; }
-    public String getPasswordHash() { return passwordHash; }
-    public String getFullName() { return fullName; }
-    public String getEmail() { return email; }
-    public Role getRole() { return role; }
+    public Long getUserId() 
+    { 
+    	return userId; 
+    }
+    public String getUsername() 
+    { 
+    	return username;
+    }
+    public String getPasswordHash() 
+    {
+    	return passwordHash; 
+    }
+    public String getFullName()
+    { 
+    	return fullName; 
+    }
+    public String getEmail() 
+    { 
+    	return email; 
+    }
+    public Role getRole() 
+    {
+    	return role;
+    }
 }

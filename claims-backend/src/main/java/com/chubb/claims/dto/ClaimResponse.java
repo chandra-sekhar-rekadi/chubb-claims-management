@@ -10,8 +10,10 @@ import java.time.LocalDateTime;
 public record ClaimResponse(String claimId, String policyNumber, LocalDate lossDate, String lossTime,
                             NatureOfLoss natureOfLoss, String lossLocation, String remarks, String contactNumber,
                             BigDecimal approxLossAmount, LocalDateTime createdOn,
-                            ClaimStatus status, LocalDateTime updatedOn) {
-    public static ClaimResponse from(Claim c) {
+                            ClaimStatus status, LocalDateTime updatedOn) 
+{
+    public static ClaimResponse from(Claim c) 
+    {
         return new ClaimResponse(c.getClaimId(), c.getPolicyNumber(), c.getLossDate(), c.getLossTime(),
                 c.getNatureOfLoss(), c.getLossLocation(), c.getRemarks(), c.getContactNumber(),
                 c.getApproxLossAmount(), c.getCreatedOn(), c.getStatus(), c.getUpdatedOn());
