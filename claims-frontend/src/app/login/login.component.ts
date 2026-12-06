@@ -21,8 +21,6 @@ import { AuthService } from '../core/auth.service';
         <input id="p" name="p" type="password" [(ngModel)]="password" required autocomplete="current-password">
         <p class="error" *ngIf="error">{{ error }}</p>
         <button class="btn block" type="submit" [disabled]="f.invalid || busy">{{ busy ? 'Signing in…' : 'Sign in' }}</button>
-        <p class="hint">Customer: <b>aisha</b> / Pass&#64;123 &nbsp;·&nbsp; <b>ravi</b> / Ravi&#64;123<br>
-          Claims staff: <b>officer1</b> / Officer&#64;123 &nbsp;·&nbsp; <b>manager1</b> / Manager&#64;123</p>
       </form>
     </div>
   `
