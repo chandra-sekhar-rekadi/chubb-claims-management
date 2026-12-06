@@ -9,14 +9,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
-/**
- * app.kafka.enabled=true: events go to the topic AFTER the DB transaction commits (never announce a change that
- * rolled back). Known gap: if the broker is down at that moment the event is lost -> a transactional outbox
- * table would close it (see README "with more time").
- */
 @Component
 @ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true")
-public class KafkaClaimEventPublisher implements ClaimEventPublisher {
+public class KafkaClaimEventPublisher implements ClaimEventPublisher
+{
 
     private static final Logger log = LoggerFactory.getLogger(KafkaClaimEventPublisher.class);
 

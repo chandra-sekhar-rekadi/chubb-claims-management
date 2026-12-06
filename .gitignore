@@ -1,31 +1,37 @@
+# Java / Maven
+**/target/
+*.class
+*.jar
+*.war
 
-# Node dependencies
-node_modules/
+# Angular / Node
 **/node_modules/
-
-# Angular build files
-dist/
+**/dist/
 .angular/
+npm-debug.log*
 
-# Java build files
-target/
+# IDE
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+
+# Logs
+*.log
+logs/
 
 # Environment and secrets
 .env
 .env.*
 !.env.example
+application-local.yml
 application-local.properties
 
-# Logs
-*.log
-
-# IDE files
-.idea/
-.classpath
-.project
-.settings/
-.vscode/
-
-# Operating system
+# OS files
 .DS_Store
 Thumbs.db
+
+# Uploaded files
+uploads/

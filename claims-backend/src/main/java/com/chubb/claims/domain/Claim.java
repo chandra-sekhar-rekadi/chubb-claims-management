@@ -67,16 +67,52 @@ public class Claim {
         this.updatedOn = createdOn;
     }
 
-    public String getClaimId() { return claimId; }
-    public String getPolicyNumber() { return policyNumber; }
-    public LocalDate getLossDate() { return lossDate; }
-    public String getLossTime() { return lossTime; }
-    public NatureOfLoss getNatureOfLoss() { return natureOfLoss; }
-    public String getLossLocation() { return lossLocation; }
-    public String getRemarks() { return remarks; }
-    public String getContactNumber() { return contactNumber; }
-    public BigDecimal getApproxLossAmount() { return approxLossAmount; }
-    public LocalDateTime getCreatedOn() { return createdOn; }
-    public ClaimStatus getStatus() { return status; }
-    public LocalDateTime getUpdatedOn() { return updatedOn; }
+    public String getClaimId() 
+    {
+    	return claimId; 
+    }
+    public String getPolicyNumber() 
+    {
+    	return policyNumber; 
+    }
+    public LocalDate getLossDate() 
+    { 
+    	return lossDate; 
+    }
+    public String getLossTime()
+    { 
+    	return lossTime;
+    }
+    public NatureOfLoss getNatureOfLoss() 
+    { 
+    	return natureOfLoss; 
+    }
+    public String getLossLocation() 
+    {
+    	return lossLocation; 
+    }
+    public String getRemarks() 
+    {
+    	return remarks; 
+    }
+    public String getContactNumber() 
+    {
+    	return contactNumber; 
+    }
+    public BigDecimal getApproxLossAmount() 
+    { 
+    	return approxLossAmount; 
+    }
+    public LocalDateTime getCreatedOn()
+    {
+    	return createdOn; 
+    }
+    public ClaimStatus getStatus() 
+    {
+    	return status; 
+    }
+    public LocalDateTime getUpdatedOn() 
+    { 
+    	return updatedOn; 
+    }
 }

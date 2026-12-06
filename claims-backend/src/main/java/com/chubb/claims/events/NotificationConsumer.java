@@ -4,7 +4,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
-/** Consumes claim events and creates the in-app notifications (only when Kafka is enabled). */
 @Component
 @ConditionalOnProperty(name = "app.kafka.enabled", havingValue = "true")
 public class NotificationConsumer {

@@ -1,4 +1,4 @@
-package com.chubb.claims;
+ package com.chubb.claims;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

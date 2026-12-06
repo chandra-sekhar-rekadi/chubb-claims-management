@@ -61,8 +61,7 @@ public class ClaimService {
         Claim claim = new Claim(newClaimId(), policy.getPolicyNumber(), req.lossDate(), req.lossTime(),
                 req.natureOfLoss(), req.lossLocation().trim(), req.remarks().trim(), req.contactNumber(),
                 req.approxLossAmount(), LocalDateTime.now());
-        // flush: the history/notification rows (plain SQL) have a foreign key to this claim
-        Claim saved = claims.saveAndFlush(claim);
+                Claim saved = claims.saveAndFlush(claim);
         workflow.onSubmitted(saved.getClaimId(), user);
         return ClaimResponse.from(saved);
     }
@@ -71,7 +70,6 @@ public class ClaimService {
         return users.findByUsername(username).orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Unknown user"));
     }
 
-    /** 'C' followed by 11 random digits (12 characters in total), unique in claimdetails. */
     private String newClaimId() {
         String id;
         do {

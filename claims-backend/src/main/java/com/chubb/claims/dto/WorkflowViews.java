@@ -29,11 +29,6 @@ public final class WorkflowViews {
 
     public record SettlementView(BigDecimal settledAmount, String paymentReference, String settledByName, LocalDateTime settledOn) { }
 
-    /**
-     * Everything about one claim. Used by the claimant tracking page (assessment is null there: internal) and by the
-     * staff review page. allowedActions tells the UI which buttons to show:
-     * PICK_UP, REQUEST_INFO, ASSESS, DECIDE, SETTLE, REASSIGN (staff) and RESPOND_INFO (claimant).
-     */
     public record ClaimDetailView(ClaimResponse claim, PolicyResponse policy, String claimantName,
                                   Long assignedOfficerId, String assignedOfficerName,
                                   List<TimelineEntry> timeline, List<InfoRequestView> infoRequests,

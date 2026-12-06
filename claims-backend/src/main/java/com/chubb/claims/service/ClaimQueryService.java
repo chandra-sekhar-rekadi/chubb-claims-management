@@ -20,17 +20,12 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Read side of the workflow: staff queue, claim detail/timeline, and the team / liability dashboard. */
 @Service
 @Transactional(readOnly = true)
 public class ClaimQueryService {
 
     public enum Scope { UNASSIGNED, MINE, ALL }
 
-    /**
-     * Liability on one claim, by lifecycle stage: before assessment we only know the claimant's estimate; after the
-     * assessment it is the assessed amount; after approval it is the approved amount; closed claims carry none.
-     */
     private static final String EXPOSURE_CASE =
             "CASE c.status WHEN 'APPROVED' THEN d.approved_amount WHEN 'ASSESSED' THEN s.assessed_amount "
           + "WHEN 'SETTLED' THEN 0 WHEN 'REJECTED' THEN 0 ELSE c.approx_loss_amount END";
@@ -53,8 +48,6 @@ public class ClaimQueryService {
         this.policies = policies;
         this.users = users;
     }
-
-    // ------------------------------------------------------------------ staff queue
 
     public List<StaffClaimRow> staffClaims(UserAccount actor, Scope scope, ClaimStatus status) {
         StringBuilder sql = new StringBuilder(
@@ -87,9 +80,6 @@ public class ClaimQueryService {
                 (rs, i) -> new OfficerView(rs.getLong(1), rs.getString(2), Role.valueOf(rs.getString(3))));
     }
 
-    // ------------------------------------------------------------------ claim detail
-
-    /** Claimant view: only their own claims; the internal assessment is hidden. */
     public ClaimDetailView claimantDetail(UserAccount claimant, String claimId) {
         Integer mine = jdbc.queryForObject(
                 "SELECT COUNT(*) FROM claimdetails c JOIN policydetails p ON p.policy_number = c.policy_number "
@@ -146,7 +136,6 @@ public class ClaimQueryService {
                 timeline, infoRequests, assessment, decision, settlement, actions(claim.getStatus(), officerId, actor));
     }
 
-    /** Which buttons the UI should offer this person on this claim. */
     private List<String> actions(ClaimStatus status, Long officerId, UserAccount actor) {
         List<String> out = new ArrayList<>();
         if (!actor.getRole().isStaff()) {
@@ -167,8 +156,6 @@ public class ClaimQueryService {
         if (manager && status.isOpen()) { out.add("REASSIGN"); }
         return out;
     }
-
-    // ------------------------------------------------------------------ dashboard
 
     public DashboardView dashboard(UserAccount actor) {
         // claims per status (all statuses listed, zero-filled) with the liability they carry
@@ -217,7 +204,6 @@ public class ClaimQueryService {
                 });
         OfficerPerformance mine = team.stream().filter(t -> t.userId() == actor.getUserId()).findFirst().orElse(null);
 
-        // age of OPEN claims since registration
         long[] ag = new long[3];
         jdbc.query("SELECT TRUNC(SYSDATE) - TRUNC(CAST(created_on AS DATE)) FROM claimdetails WHERE status NOT IN ('SETTLED','REJECTED')", rs -> {
             long days = rs.getLong(1);
@@ -228,14 +214,11 @@ public class ClaimQueryService {
                 byLob, byNature, team, mine, new Aging(ag[0], ag[1], ag[2]));
     }
 
-    /** Open claims grouped by a column: how many, and how much liability. */
     private List<Slice> slices(String column) {
         return jdbc.query("SELECT " + column + ", COUNT(*), NVL(SUM(" + EXPOSURE_CASE + "), 0)" + JOINS
                         + "WHERE c.status NOT IN ('SETTLED','REJECTED') GROUP BY " + column + " ORDER BY 3 DESC",
                 (rs, i) -> new Slice(rs.getString(1), rs.getLong(2), rs.getBigDecimal(3)));
     }
-
-    // ------------------------------------------------------------------ small helpers
 
     private <T> T one(String sql, RowMapper<T> mapper, Object... args) {
         List<T> rows = jdbc.query(sql, mapper, args);

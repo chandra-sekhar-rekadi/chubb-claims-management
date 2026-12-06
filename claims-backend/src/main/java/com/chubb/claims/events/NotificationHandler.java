@@ -4,7 +4,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Turns a claim event into a row in the notifications table. Used by both the local and the Kafka path. */
 @Service
 public class NotificationHandler {
 

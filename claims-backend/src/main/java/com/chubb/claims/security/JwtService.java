@@ -38,7 +38,6 @@ public class JwtService {
                 .compact();
     }
 
-    /** Throws JwtException / IllegalArgumentException when invalid or expired. Tokens without a role are CLAIMANT tokens. */
     public TokenInfo verify(String token) 
     {
         Claims c = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();

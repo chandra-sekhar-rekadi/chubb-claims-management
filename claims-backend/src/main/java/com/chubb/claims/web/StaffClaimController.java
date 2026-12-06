@@ -13,7 +13,6 @@ import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.*;
 
-/** Claims staff (OFFICER / MANAGER): queue, review, assess, decide, settle, reassign, dashboard. */
 @RestController
 @RequestMapping("/api/staff")
 public class StaffClaimController {

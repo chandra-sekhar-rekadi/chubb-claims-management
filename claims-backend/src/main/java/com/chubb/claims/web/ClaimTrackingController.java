@@ -10,7 +10,6 @@ import com.chubb.claims.service.ClaimWorkflowService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
-/** Claimant: track one claim (timeline, decision) and answer the officer's questions. */
 @RestController
 @RequestMapping("/api/claims/{claimId}")
 public class ClaimTrackingController {

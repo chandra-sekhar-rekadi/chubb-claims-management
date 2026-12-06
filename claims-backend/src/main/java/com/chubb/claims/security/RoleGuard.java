@@ -4,7 +4,6 @@ import com.chubb.claims.domain.Role;
 import com.chubb.claims.web.ApiException;
 import org.springframework.http.HttpStatus;
 
-/** Tiny role check used by controllers: RoleGuard.require(role, Role.OFFICER, Role.MANAGER). */
 public final class RoleGuard {
     private RoleGuard() { }
 

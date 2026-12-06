@@ -8,10 +8,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-/**
- * Requires "Authorization: Bearer <jwt>" on protected routes and exposes request attributes
- * "username" (String) and "role" (com.chubb.claims.domain.Role).
- */
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
 

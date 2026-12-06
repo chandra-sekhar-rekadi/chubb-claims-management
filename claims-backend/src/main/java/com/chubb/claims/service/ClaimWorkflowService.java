@@ -23,11 +23,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * All state changes of a claim. Every change = (1) conditional status UPDATE (it doubles as an optimistic lock:
- * 0 rows updated -> someone else moved the claim first -> 409), (2) the child-table row, (3) a history row for
- * the timeline, (4) a ClaimEvent for whoever must be told. Steps run in one DB transaction.
- */
 @Service
 public class ClaimWorkflowService {
 
@@ -43,9 +38,6 @@ public class ClaimWorkflowService {
         this.users = users;
     }
 
-    // ------------------------------------------------------------------ claimant side
-
-    /** Called by ClaimService right after a claim is registered (the claim row must already be flushed). */
     @Transactional
     public void onSubmitted(String claimId, UserAccount claimant) {
         history(claimId, "NONE", SUBMITTED, claimant.getUserId(), "Claim registered by claimant");
@@ -53,7 +45,6 @@ public class ClaimWorkflowService {
                 "Claim " + claimId + " has been registered. A claims officer will pick it up shortly.", SUBMITTED);
     }
 
-    /** Claimant answers the officer's open question; the claim goes back to UNDER_REVIEW. */
     @Transactional
     public void respondToInfoRequest(UserAccount claimant, String claimId, long requestId, InfoResponseCreate body) {
         Ctx c = ctx(claimId);
@@ -73,9 +64,6 @@ public class ClaimWorkflowService {
                 "The claimant has replied on claim " + claimId + ". It is back in your review queue.", UNDER_REVIEW);
     }
 
-    // ------------------------------------------------------------------ staff side
-
-    /** Officer takes an unassigned claim. Two officers clicking at once: only one wins, the other gets 409. */
     @Transactional
     public void pickUp(UserAccount officer, String claimId) {
         Ctx c = ctx(claimId);
@@ -111,7 +99,6 @@ public class ClaimWorkflowService {
         history(claimId, UNDER_REVIEW.name(), ASSESSED, actor.getUserId(), "Assessment completed, awaiting decision");
     }
 
-    /** Approve (amount <= assessed amount) or reject (amount is stored as 0). */
     @Transactional
     public void decide(UserAccount actor, String claimId, DecisionRequest body) {
         Ctx c = ctx(claimId);
@@ -150,7 +137,6 @@ public class ClaimWorkflowService {
         }
     }
 
-    /** Record the payment of an approved claim; the claim is closed as SETTLED and leaves the open exposure. */
     @Transactional
     public void settle(UserAccount actor, String claimId, SettlementRequest body) {
         Ctx c = ctx(claimId);
@@ -166,7 +152,6 @@ public class ClaimWorkflowService {
                 "Claim " + claimId + " has been settled: " + money(approved) + " paid (ref " + body.paymentReference().trim() + ").", SETTLED);
     }
 
-    /** Manager only: give an unassigned claim to someone, or move an open claim to another officer. */
     @Transactional
     public void reassign(UserAccount manager, String claimId, long officerId) {
         UserAccount target = users.findById(officerId)
@@ -191,9 +176,6 @@ public class ClaimWorkflowService {
                 "Claim " + claimId + " has been reassigned to you.", c.status());
     }
 
-    // ------------------------------------------------------------------ helpers
-
-    /** SUBMITTED -> UNDER_REVIEW and create the assignment row (shared by pick-up and manager assign). */
     private void assignNewClaim(Ctx c, UserAccount officer, UserAccount actor, String note) {
         move(c.claimId(), SUBMITTED, UNDER_REVIEW);
         try {
@@ -224,7 +206,6 @@ public class ClaimWorkflowService {
         if (c.status() != expected) { throw new ApiException(HttpStatus.CONFLICT, message + " (current status: " + c.status() + ")"); }
     }
 
-    /** Only the officer who owns the claim, or a manager, may work on it. */
     private void requireHandler(Ctx c, UserAccount actor) {
         boolean owner = c.officerId() != null && c.officerId().equals(actor.getUserId());
         if (actor.getRole() != Role.MANAGER && !owner) {
