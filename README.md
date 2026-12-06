@@ -279,18 +279,7 @@ Refer to the backend controllers for the complete list of available API endpoint
 - Database credentials and JWT secrets should be provided through secure configuration.
 - Sensitive information should not be committed to the source repository.
 
- 12. Future Improvements
-
-Potential improvements include:
-
-- Unit and integration test coverage.
-- API documentation using Swagger/OpenAPI.
-- Improved Kafka retry and failure handling.
-- Centralized logging and monitoring.
-- CI/CD pipeline integration.
-- Production-grade secrets management and deployment configuration.
-
- 13. Conclusion
+ 12. Conclusion
 
 The CHUBB Claims Management System demonstrates a full-stack application using Angular, Java, Spring Boot, Oracle Database, and Kafka.
 
