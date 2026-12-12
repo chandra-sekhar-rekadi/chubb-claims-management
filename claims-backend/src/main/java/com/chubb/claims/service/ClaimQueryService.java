@@ -49,7 +49,8 @@ public class ClaimQueryService {
         this.users = users;
     }
 
-    public List<StaffClaimRow> staffClaims(UserAccount actor, Scope scope, ClaimStatus status) {
+    public List<StaffClaimRow> staffClaims(UserAccount actor, Scope scope, ClaimStatus status) 
+    {
         StringBuilder sql = new StringBuilder(
                 "SELECT c.claim_id, c.policy_number, p.policy_holder_name, p.lob_name, c.nature_of_loss, c.loss_date, "
               + "c.approx_loss_amount, c.status, a.officer_id, u.full_name, c.created_on, " + EXPOSURE_CASE + " AS exposure")
@@ -158,24 +159,30 @@ public class ClaimQueryService {
     }
 
     public DashboardView dashboard(UserAccount actor) {
-        // claims per status (all statuses listed, zero-filled) with the liability they carry
+    	List<StatusCount> byStatus = new ArrayList<>();
+        long total = 0, open = 0, closed = 0;
+        BigDecimal openExposure = BigDecimal.ZERO;
         Map<String, long[]> counts = new LinkedHashMap<>();
         Map<String, BigDecimal> exposureByStatus = new HashMap<>();
-        for (ClaimStatus s : ClaimStatus.values()) { counts.put(s.name(), new long[1]); }
+        
+        for (ClaimStatus s : ClaimStatus.values()) 
+        {
+        	counts.put(s.name(), new long[1]); 
+        }
         jdbc.query("SELECT c.status, COUNT(*), NVL(SUM(" + EXPOSURE_CASE + "), 0)" + JOINS + "GROUP BY c.status", rs -> {
             counts.get(rs.getString(1))[0] = rs.getLong(2);
             exposureByStatus.put(rs.getString(1), rs.getBigDecimal(3));
         });
-        List<StatusCount> byStatus = new ArrayList<>();
-        long total = 0, open = 0, closed = 0;
-        BigDecimal openExposure = BigDecimal.ZERO;
-        for (ClaimStatus s : ClaimStatus.values()) {
+        
+        for (ClaimStatus s : ClaimStatus.values()) 
+        {
             long n = counts.get(s.name())[0];
             BigDecimal exp = exposureByStatus.getOrDefault(s.name(), BigDecimal.ZERO);
             byStatus.add(new StatusCount(s.name(), n, exp));
             total += n;
             if (s.isOpen()) { open += n; openExposure = openExposure.add(exp); } else { closed += n; }
         }
+        
         BigDecimal settled = nz(jdbc.queryForObject("SELECT NVL(SUM(settled_amount), 0) FROM claimsettlement", BigDecimal.class));
         Exposure exposure = new Exposure(openExposure, exposureByStatus.getOrDefault("APPROVED", BigDecimal.ZERO), settled);
 

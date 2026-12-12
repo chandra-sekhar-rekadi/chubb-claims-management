@@ -14,7 +14,12 @@ import org.springframework.kafka.config.TopicBuilder;
 public class KafkaConfig {
 
     @Bean
-    public NewTopic claimEventsTopic(@Value("${app.kafka.topic}") String topic) {
-        return TopicBuilder.name(topic).partitions(3).replicas(1).build();
+    public NewTopic claimEventsTopic(@Value("${app.kafka.topic}") String topic) 
+    {
+        return TopicBuilder
+        		.name(topic)
+        		.partitions(3)
+        		.replicas(1)
+        		.build();
     }
 }

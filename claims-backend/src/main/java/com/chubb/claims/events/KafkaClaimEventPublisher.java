@@ -19,13 +19,15 @@ public class KafkaClaimEventPublisher implements ClaimEventPublisher
     private final KafkaTemplate<String, ClaimEvent> kafka;
     private final String topic;
 
-    public KafkaClaimEventPublisher(KafkaTemplate<String, ClaimEvent> kafka, @Value("${app.kafka.topic}") String topic) {
+    public KafkaClaimEventPublisher(KafkaTemplate<String, ClaimEvent> kafka, @Value("${app.kafka.topic}") String topic)
+    {
         this.kafka = kafka;
         this.topic = topic;
     }
 
     @Override
-    public void publish(ClaimEvent event) {
+    public void publish(ClaimEvent event) 
+    {
         Runnable send = () -> kafka.send(topic, event.claimId(), event).whenComplete((r, ex) -> {
             if (ex != null) { log.error("Could not publish {} for claim {}", event.type(), event.claimId(), ex); }
         });

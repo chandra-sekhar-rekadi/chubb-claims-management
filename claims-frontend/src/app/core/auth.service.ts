@@ -23,13 +23,27 @@ export class AuthService {
     return this.http.post<Session>(`${API_URL}/auth/login`, { username, password }).pipe(
       tap(s => {
         this.current.set(s);
-        try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
+        try 
+        { 
+          sessionStorage.setItem(KEY, JSON.stringify(s)); 
+        } 
+        catch 
+        {
+
+        }
       }));
   }
 
   logout(): void {
     this.current.set(null);
-    try { sessionStorage.removeItem(KEY); } catch { /* storage unavailable */ }
+    try 
+    { 
+      sessionStorage.removeItem(KEY); 
+    } 
+    catch 
+    { 
+      /* storage unavailable */
+    }
   }
 
   private restore(): Session | null {
